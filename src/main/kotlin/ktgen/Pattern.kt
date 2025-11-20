@@ -6,7 +6,8 @@ fun String.unpackWW(): String = replace("WW", "")
 
 val lowerLetters = "[a-züäöß]+".toRegex()
 val upperLetters = "[A-ZÜÄÖẞ]+".toRegex()
-val lettersRegex = "[${lowerLetters.pattern}${upperLetters.pattern}]+".toRegex()
+var cyrillicLetters = "[Ѐ-ӿ]+".toRegex()
+val lettersRegex = "[${lowerLetters.pattern}${upperLetters.pattern}${cyrillicLetters}]+".toRegex()
 fun String.letters(): String = lettersRegex
     .findAll(replace(wwRegex, "")
         .replace(letterGroupRegex, "")).joinToString("") { it.value }
